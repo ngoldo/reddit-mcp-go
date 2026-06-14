@@ -1,0 +1,58 @@
+# GoReleaser configuration (v2 schema).
+# Release: git tag vX.Y.Z && git push --tags && goreleaser release --clean
+# Local dry run: goreleaser release --snapshot --clean
+version: 2
+
+project_name: reddit-mcp-go
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: reddit-mcp-go
+    main: ./cmd/reddit-mcp-go
+    binary: reddit-mcp-go
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.Version={{.Version}}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: default
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "^ci:"
+
+release:
+  draft: false
+  prerelease: auto

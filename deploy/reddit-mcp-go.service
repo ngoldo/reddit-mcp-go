@@ -1,0 +1,24 @@
+[Unit]
+Description=Reddit MCP server (Go, Streamable HTTP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/reddit-mcp-go
+EnvironmentFile=/etc/reddit-mcp-go/env
+Restart=on-failure
+RestartSec=5
+
+# Hardening — the server is stateless and needs nothing from the filesystem
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

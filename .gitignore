@@ -1,0 +1,31 @@
+# Binaries / build output
+bin/
+dist/
+/reddit-mcp-go
+/reddit-mcp-go-*
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test artifacts
+*.test
+*.out
+coverage.*
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Environment
+.env
+.env.*
+
+# Spec scratch directory (not shipped)
+.spec/
+
+# Editor/OS noise
+.DS_Store
+.idea/
+.vscode/
