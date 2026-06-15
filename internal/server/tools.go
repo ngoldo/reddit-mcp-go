@@ -20,8 +20,6 @@ import (
 // below are VERBATIM from .spec/tools.md §2 — do not edit casually.
 // ---------------------------------------------------------------------------
 
-func fptr(v float64) *float64 { return &v }
-
 func stringProp(desc string) *jsonschema.Schema {
 	return &jsonschema.Schema{Type: "string", Description: desc}
 }
@@ -45,8 +43,8 @@ func numberProp(desc string, min, max, def float64) *jsonschema.Schema {
 	return &jsonschema.Schema{
 		Type:        "number",
 		Description: desc,
-		Minimum:     fptr(min),
-		Maximum:     fptr(max),
+		Minimum:     new(min),
+		Maximum:     new(max),
 		Default:     json.RawMessage(strconv.FormatFloat(def, 'f', -1, 64)),
 	}
 }
