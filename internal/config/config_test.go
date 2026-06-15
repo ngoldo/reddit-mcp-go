@@ -26,7 +26,7 @@ func clearEnv(t *testing.T) {
 	t.Helper()
 	for _, k := range allEnvVars {
 		t.Setenv(k, "")
-		os.Unsetenv(k)
+		_ = os.Unsetenv(k)
 	}
 }
 

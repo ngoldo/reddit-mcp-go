@@ -1,0 +1,25 @@
+# golangci-lint configuration (schema v2).
+# The tool version is pinned in CI (.github/workflows/ci.yml) and the Makefile,
+# not vendored via a go.mod `tool` directive (which would pull golangci-lint's
+# large linter graph into this module).
+version: "2"
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  settings:
+    errcheck:
+      # Writes to a log writer / httptest ResponseWriter and Close() on a
+      # drained response body are intentional no-ops; their errors are not
+      # actionable here.
+      exclude-functions:
+        - (io.Closer).Close
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+  exclusions:
+    rules:
+      # Error strings are pinned VERBATIM to .spec — leading capitalization and
+      # trailing punctuation are part of the tool's output/error contract, so
+      # staticcheck's ST1005 stylistic rule does not apply to this project.
+      - linters: [staticcheck]
+        text: "ST1005:"
